@@ -1,3 +1,11 @@
+//
+//  NotificationManager.swift
+//  TodoTrainingCamp
+//
+//  Created by Margarita Bezotvetnykh on 07.12.2025.
+//
+
+
 import Foundation
 import UserNotifications
 

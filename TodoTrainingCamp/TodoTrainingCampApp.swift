@@ -1,17 +1,19 @@
-//
-//  TodoTrainingCampApp.swift
-//  TodoTrainingCamp
-//
-//  Created by Margarita Bezotvetnykh on 07.12.2025.
-//
-
 import SwiftUI
+import UserNotifications
 
 @main
 struct TodoTrainingCampApp: App {
+
+    @StateObject private var store = TaskStore()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TaskListView()
+                .environmentObject(store)
+                .onAppear {
+                    NotificationManager.shared.requestPermissionIfNeeded()
+                }
         }
     }
 }
+
